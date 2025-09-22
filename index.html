@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Portfolio | CAD & Analysis</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        /* Custom scrollbar for better visual */
+        ::-webkit-scrollbar {
+            height: 8px;
+            background-color: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #4a5568;
+            border-radius: 4px;
+        }
+        /* Hide scrollbar for Firefox */
+        .scrollbar-hide {
+            scrollbar-width: none;
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Intro screen animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Camera pan and zoom-in effect */
+        @keyframes cameraPan {
+            0% {
+                transform: perspective(1000px) translateZ(-500px);
+                opacity: 1;
+            }
+            100% {
+                transform: perspective(1000px) translateZ(0);
+                opacity: 0;
+            }
+        }
+
+        .animate-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        .animate-camera-pan {
+            animation: cameraPan 1.5s ease-in forwards;
+        }
+        
+        /* Red glow on hover for specific cards/spans */
+        .ansys-card:hover, .skills-bubble:hover, .experience-bubble:hover, .cert-bubble:hover {
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+        }
+        .ansys-card, .skills-bubble, .experience-bubble, .cert-bubble {
+            transition: box-shadow 0.2s ease-in-out;
+        }
+
+        .ansys-card:hover .card-text {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 antialiased overflow-hidden">
+
+    <!-- Intro Animation Screen -->
+    <div id="intro-screen" class="fixed inset-0 bg-gray-900 z-50 flex items-center justify-center transition-opacity duration-500">
+        <div class="text-center">
+            <h1 class="text-4xl md:text-6xl lg:text-8xl font-extrabold text-red-600 uppercase tracking-widest leading-none mb-8 intro-name">
+                <span>ANUDEEP</span> <span>MANTRAVADI</span>
+            </h1>
+            <p class="text-lg md:text-xl lg:text-2xl text-gray-300 font-semibold mb-8">
+                Bachelors of Engineering in Aerospace Engineering - Rutgers University, Class of 2028 | Research Assistant at Advanced Manufacturing Sciences Laboratory
+            </p>
+            <button id="play-btn" class="bg-white text-gray-900 hover:bg-gray-200 font-bold py-4 px-12 rounded-full transition-colors duration-200 shadow-xl text-lg md:text-xl">
+                <svg class="w-6 h-6 inline-block mr-3" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                Enter Portfolio
+            </button>
+        </div>
+    </div>
+
+    <!-- Profile Selection Screen (initially hidden) -->
+    <div id="profile-screen" class="fixed inset-0 bg-gray-900 z-50 flex flex-col items-center justify-center transition-opacity duration-500 hidden">
+        <h2 class="text-2xl md:text-4xl lg:text-5xl font-extrabold mb-12 text-gray-100">About Me</h2>
+        <div class="flex flex-wrap justify-center gap-8 md:gap-12">
+            <!-- Profile Card 1 -->
+            <div class="profile-card text-center cursor-pointer group" data-target-page="projects-page">
+                <div class="bg-gray-800 w-32 h-32 md:w-40 md:h-40 rounded-md border-2 border-transparent group-hover:border-gray-300 transition-all duration-200 overflow-hidden flex items-center justify-center">
+                    <img src="https://placehold.co/400x400/1e293b/e2e8f0?text=CAD" alt="CAD Models Profile" class="w-full h-full object-cover rounded-md group-hover:scale-110 transition-transform duration-200">
+                </div>
+                <p class="mt-4 text-gray-400 group-hover:text-gray-100 transition-colors duration-200 text-lg">CAD Models</p>
+            </div>
+            <!-- Profile Card 2 -->
+            <div class="profile-card text-center cursor-pointer group" data-target-page="ansys-page">
+                <div class="bg-gray-800 w-32 h-32 md:w-40 md:h-40 rounded-md border-2 border-transparent group-hover:border-gray-300 transition-all duration-200 overflow-hidden flex items-center justify-center">
+                    <img src="https://placehold.co/400x400/312e81/e2e8f0?text=ANSYS" alt="FEA with ANSYS Profile" class="w-full h-full object-cover rounded-md group-hover:scale-110 transition-transform duration-200">
+                </div>
+                <p class="mt-4 text-gray-400 group-hover:text-gray-100 transition-colors duration-200 text-lg">FEA with ANSYS</p>
+            </div>
+            <!-- Profile Card 3 -->
+            <div class="profile-card text-center cursor-pointer group" data-target-page="skills-page">
+                <div class="bg-gray-800 w-32 h-32 md:w-40 md:h-40 rounded-md border-2 border-transparent group-hover:border-gray-300 transition-all duration-200 overflow-hidden flex items-center justify-center">
+                    <img src="https://placehold.co/400x400/991b1b/e2e8f0?text=SKILLS" alt="Skills Profile" class="w-full h-full object-cover rounded-md group-hover:scale-110 transition-transform duration-200">
+                </div>
+                <p class="mt-4 text-gray-400 group-hover:text-gray-100 transition-colors duration-200 text-lg">Skills</p>
+            </div>
+            <!-- Profile Card 4 -->
+            <div class="profile-card text-center cursor-pointer group" data-target-page="certifications-page">
+                <div class="bg-gray-800 w-32 h-32 md:w-40 md:h-40 rounded-md border-2 border-transparent group-hover:border-gray-300 transition-all duration-200 overflow-hidden flex items-center justify-center">
+                    <img src="https://placehold.co/400x400/065f46/e2e8f0?text=CERT" alt="Certifications Profile" class="w-full h-full object-cover rounded-md group-hover:scale-110 transition-transform duration-200">
+                </div>
+                <p class="mt-4 text-gray-400 group-hover:text-gray-100 transition-colors duration-200 text-lg">Certifications</p>
+            </div>
+            <!-- Profile Card 5 -->
+            <div class="profile-card text-center cursor-pointer group" data-target-page="experience-page">
+                <div class="bg-gray-800 w-32 h-32 md:w-40 md:h-40 rounded-md border-2 border-transparent group-hover:border-gray-300 transition-all duration-200 overflow-hidden flex items-center justify-center">
+                    <img src="https://placehold.co/400x400/5b21b6/e2e8f0?text=EXP" alt="Professional Experience Profile" class="w-full h-full object-cover rounded-md group-hover:scale-110 transition-transform duration-200">
+                </div>
+                <p class="mt-4 text-gray-400 group-hover:text-gray-100 transition-colors duration-200 text-lg">Professional Experience</p>
+            </div>
+            <!-- Profile Card 6 -->
+            <div class="profile-card text-center cursor-pointer group" data-target-page="contact-page">
+                <div class="w-32 h-32 md:w-40 md:h-40 rounded-md border-2 border-transparent group-hover:border-gray-300 transition-all duration-200 overflow-hidden">
+                    <img src="https://placehold.co/400x400/ef4444/fff?text=Contact" alt="Contact Me Profile" class="w-full h-full object-cover rounded-md group-hover:scale-110 transition-transform duration-200">
+                </div>
+                <p class="mt-4 text-gray-400 group-hover:text-gray-100 transition-colors duration-200 text-lg">Contact Me</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Portfolio Content -->
+    <div id="portfolio-content" class="opacity-0 pointer-events-none transition-opacity duration-500">
+        <!-- Navbar -->
+        <header class="fixed top-0 left-0 w-full z-20 transition-all duration-300 bg-gray-900 bg-opacity-90 backdrop-blur-sm shadow-md">
+            <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="text-3xl font-bold text-red-600 uppercase tracking-widest">
+                        My Portfolio
+                    </a>
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="#" class="nav-link text-gray-300 hover:text-gray-400 transition-colors duration-200" data-target-page="projects-page">Projects</a>
+                        <a href="#" class="nav-link text-gray-300 hover:text-gray-400 transition-colors duration-200" data-target-page="ansys-page">ANSYS</a>
+                        <a href="#" class="nav-link text-gray-300 hover:text-gray-400 transition-colors duration-200" data-target-page="skills-page">Skills</a>
+                        <a href="#" class="nav-link text-gray-300 hover:text-gray-400 transition-colors duration-200" data-target-page="certifications-page">Certifications</a>
+                        <a href="#" class="nav-link text-gray-300 hover:text-gray-400 transition-colors duration-200" data-target-page="experience-page">Experience</a>
+                    </nav>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-gray-400 transition-colors duration-200 focus:outline-none">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-gray-800 bg-opacity-95 backdrop-blur-sm transition-all duration-300 overflow-hidden">
+                <nav class="flex flex-col space-y-4 p-4 text-center">
+                    <a href="#" class="nav-link text-gray-300 hover:text-gray-400 transition-colors duration-200" data-target-page="projects-page">Projects</a>
+                    <a href="#" class="nav-link text-gray-300 hover:text-gray-400 transition-colors duration-200" data-target-page="ansys-page">ANSYS</a>
+                    <a href="#" class="nav-link text-gray-300 hover:text-gray-400 transition-colors duration-200" data-target-page="skills-page">Skills</a>
+                    <a href="#" class="nav-link text-gray-300 hover:text-gray-400 transition-colors duration-200" data-target-page="certifications-page">Certifications</a>
+                        <a href="#" class="nav-link text-gray-300 hover:text-gray-400 transition-colors duration-200" data-target-page="experience-page">Experience</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="relative z-10 pt-20">
+            <!-- CAD & Design Projects Page -->
+            <section id="projects-page" class="portfolio-page hidden px-6 md:px-20 py-12">
+                <div class="flex items-center space-x-4 mb-4">
+                    <button class="back-btn text-gray-400 hover:text-gray-300 transition-colors duration-200">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+                    </button>
+                    <h2 class="text-3xl md:text-4xl font-bold text-red-600">CAD & Design Projects</h2>
+                </div>
+                <div id="cad-projects-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                    <!-- Project cards will be populated here -->
+                    <div class="project-card group relative flex-shrink-0 w-full h-48 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 shadow-lg" data-project-id="cad3">
+                        <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/Assembly%201%20(18).png" alt="Micro WAAM" class="w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <h3 class="text-lg font-bold">Micro WAAM</h3>
+                        </div>
+                    </div>
+                    <div class="project-card group relative flex-shrink-0 w-full h-48 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 shadow-lg" data-project-id="cad4">
+                        <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-13%20at%206.25.55%E2%80%AFPM.png" alt="RU Airborne Aircraft" class="w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <h3 class="text-lg font-bold">RU Airborne Aircraft</h3>
+                        </div>
+                    </div>
+                    <div class="project-card group relative flex-shrink-0 w-full h-48 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 shadow-lg" data-project-id="cad1">
+                        <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/Ender5%20Extruder%20(1)%20(1).png" alt="3D Printer Extruder" class="w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <h3 class="text-lg font-bold">3D Printer Extruder</h3>
+                        </div>
+                    </div>
+                    <div class="project-card group relative flex-shrink-0 w-full h-48 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 shadow-lg" data-project-id="cad2">
+                        <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/Assembly.png" alt="Bhaskara's Wheel" class="w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <h3 class="text-lg font-bold">Bhaskara's Wheel</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- ANSYS Mechanical Page -->
+            <section id="ansys-page" class="portfolio-page hidden px-6 md:px-20 py-12">
+                <div class="flex items-center space-x-4 mb-4">
+                    <button class="back-btn text-gray-400 hover:text-gray-300 transition-colors duration-200">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+                    </button>
+                    <h2 class="text-3xl md:text-4xl font-bold text-red-600">ANSYS Mechanical</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                    <!-- Project cards for ANSYS sub-categories -->
+                    <div class="ansys-card group relative flex-shrink-0 w-full h-48 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 shadow-lg" data-target-page="ansys-static-page">
+                        <div class="bg-gray-800 w-full h-full flex items-center justify-center p-4 rounded-lg group-hover:bg-gray-700 transition-colors duration-200">
+                            <h3 class="text-lg font-bold text-gray-300 group-hover:text-red-600 transition-colors duration-200">Static Structural Analysis</h3>
+                        </div>
+                    </div>
+                    <div class="ansys-card group relative flex-shrink-0 w-full h-48 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 shadow-lg" data-target-page="ansys-buckling-page">
+                         <div class="bg-gray-800 w-full h-full flex items-center justify-center p-4 rounded-lg group-hover:bg-gray-700 transition-colors duration-200">
+                            <h3 class="text-lg font-bold text-gray-300 group-hover:text-red-600 transition-colors duration-200">Buckling Analysis</h3>
+                        </div>
+                    </div>
+                    <div class="ansys-card group relative flex-shrink-0 w-full h-48 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 shadow-lg" data-target-page="ansys-thermal-page">
+                         <div class="bg-gray-800 w-full h-full flex items-center justify-center p-4 rounded-lg group-hover:bg-gray-700 transition-colors duration-200">
+                            <h3 class="text-lg font-bold text-gray-300 group-hover:text-red-600 transition-colors duration-200">Thermal Analysis</h3>
+                        </div>
+                    </div>
+                    <div class="ansys-card group relative flex-shrink-0 w-full h-48 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 shadow-lg" data-target-page="ansys-modal-page">
+                         <div class="bg-gray-800 w-full h-full flex items-center justify-center p-4 rounded-lg group-hover:bg-gray-700 transition-colors duration-200">
+                            <h3 class="text-lg font-bold text-gray-300 group-hover:text-red-600 transition-colors duration-200">Modal Analysis</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Static Structural Analysis Page -->
+            <section id="ansys-static-page" class="portfolio-page hidden px-6 md:px-20 py-12">
+                <div class="flex items-center space-x-4 mb-4">
+                    <button class="back-btn text-gray-400 hover:text-gray-300 transition-colors duration-200" data-target-page="ansys-page">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+                    </button>
+                    <h2 class="text-3xl md:text-4xl font-bold text-red-600">Static Structural Analysis</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                    <div class="project-card group relative flex-shrink-0 w-full h-48 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 shadow-lg" data-project-id="ansys_static_1">
+                        <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%208.27.05%E2%80%AFAM.png" alt="Pneumatic Cylinder Cover Analysis" class="w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <h3 class="text-lg font-bold">Pneumatic Cylinder Cover</h3>
+                        </div>
+                    </div>
+                    <div class="project-card group relative flex-shrink-0 w-full h-48 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 shadow-lg" data-project-id="ansys_static_2">
+                        <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%208.37.20%E2%80%AFAM.png" alt="Planar Truss Analysis" class="w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <h3 class="text-lg font-bold">Planar Truss Analysis</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Buckling Analysis Page -->
+            <section id="ansys-buckling-page" class="portfolio-page hidden px-6 md:px-20 py-12">
+                <div class="flex items-center space-x-4 mb-4">
+                    <button class="back-btn text-gray-400 hover:text-gray-300 transition-colors duration-200" data-target-page="ansys-page">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+                    </button>
+                    <h2 class="text-3xl md:text-4xl font-bold text-red-600">Buckling Analysis</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                    <div class="project-card group relative flex-shrink-0 w-full h-48 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 shadow-lg" data-project-id="ansys_buckling_1">
+                        <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%209.07.39%E2%80%AFAM.png" alt="Crankshaft Buckling Analysis" class="w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <h3 class="text-lg font-bold">Crankshaft Buckling Analysis</h3>
+                        </div>
+                    </div>
+                    <div class="project-card group relative flex-shrink-0 w-full h-48 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 shadow-lg" data-project-id="ansys_buckling_2">
+                        <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%209.09.59%E2%80%AFAM.png" alt="Thermal Buckling of Bi-morph" class="w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <h3 class="text-lg font-bold">Thermal Buckling of Bi-morph</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Thermal Analysis Page -->
+            <section id="ansys-thermal-page" class="portfolio-page hidden px-6 md:px-20 py-12">
+                <div class="flex items-center space-x-4 mb-4">
+                    <button class="back-btn text-gray-400 hover:text-gray-300 transition-colors duration-200" data-target-page="ansys-page">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+                    </button>
+                    <h2 class="text-3xl md:text-4xl font-bold text-red-600">Thermal Analysis</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                    <div class="project-card group relative flex-shrink-0 w-full h-48 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 shadow-lg" data-project-id="ansys_thermal_1">
+                        <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%209.00.29%E2%80%AFAM.png" alt="Aluminum Fin Tube Analysis" class="w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <h3 class="text-lg font-bold">Aluminum Fin Tube Analysis</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Modal Analysis Page -->
+            <section id="ansys-modal-page" class="portfolio-page hidden px-6 md:px-20 py-12">
+                <div class="flex items-center space-x-4 mb-4">
+                    <button class="back-btn text-gray-400 hover:text-gray-300 transition-colors duration-200" data-target-page="ansys-page">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+                    </button>
+                    <h2 class="text-3xl md:text-4xl font-bold text-red-600">Modal Analysis</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                    <div class="project-card group relative flex-shrink-0 w-full h-48 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 shadow-lg" data-project-id="ansys_modal_1">
+                        <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%208.44.46%E2%80%AFAM.png" alt="Airplane Wing Modal Analysis" class="w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <h3 class="text-lg font-bold">Airplane Wing Modal Analysis</h3>
+                        </div>
+                    </div>
+                    <div class="project-card group relative flex-shrink-0 w-full h-48 rounded-lg overflow-hidden transition-transform duration-300 ease-in-out hover:scale-105 shadow-lg" data-project-id="ansys_modal_2">
+                        <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%208.53.50%E2%80%AFAM.png" alt="Car Bumper Analysis" class="w-full h-full object-cover transition-transform duration-300 ease-in-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <h3 class="text-lg font-bold">Car Bumper Analysis</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Skills Page -->
+            <section id="skills-page" class="portfolio-page hidden px-6 md:px-20 py-12">
+                <div class="flex items-center space-x-4 mb-4">
+                    <button class="back-btn text-gray-400 hover:text-gray-300 transition-colors duration-200">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+                    </button>
+                    <h2 class="text-3xl md:text-4xl font-bold text-red-600">Skills</h2>
+                </div>
+                <div class="bg-gray-800 text-center rounded-lg shadow-xl max-w-5xl mx-auto p-8">
+                    <p class="text-lg text-gray-300 mb-4">I am an undergraduate student at Rutgers University majoring in Aerospace Engineering with a interest in hands-on design, 3D Modeling, simulations, and research. As a member of RU Airborne, I have contributed to Aerostructures projects. I have worked on multiple aircraft components, including wings, giving in significant time to design, and creating parts for a model aircraft from scratch using SolidWorks and Onshape. In research, I work on Wire Arc Additive Manufacturing (WAAM) investigating, material behavior, and properties of 3D-printed metal components.</p>
+                    <div class="text-left space-y-8">
+                        <div>
+                            <h3 class="text-2xl font-bold text-red-400 mb-4">CAD</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="skills-bubble bg-gray-700 text-gray-200 px-4 py-2 rounded-full transition-colors duration-200 hover:text-red-600 hover:bg-gray-700 hover:shadow-md">SolidWorks, Onshape, and AUTOCAD</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-red-400 mb-4">FEA with Ansys Mechanical</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="skills-bubble bg-gray-700 text-gray-200 px-4 py-2 rounded-full transition-colors duration-200 hover:text-red-600 hover:bg-gray-700 hover:shadow-md">ANSYS Mechanical (Static, Buckling, Thermal, Modal Analysis)</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-red-400 mb-4">Programming</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="skills-bubble bg-gray-700 text-gray-200 px-4 py-2 rounded-full transition-colors duration-200 hover:text-red-600 hover:bg-gray-700 hover:shadow-md">Python (Pycharm, MatPlotlib, Pyplot)</span>
+                                <span class="skills-bubble bg-gray-700 text-gray-200 px-4 py-2 rounded-full transition-colors duration-200 hover:text-red-600 hover:bg-gray-700 hover:shadow-md">MATLAB for data analysis and signal processing</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-red-400 mb-4">Manufacturing</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="skills-bubble bg-gray-700 text-gray-200 px-4 py-2 rounded-full transition-colors duration-200 hover:text-red-600 hover:bg-gray-700 hover:shadow-md">3D printing</span>
+                                <span class="skills-bubble bg-gray-700 text-gray-200 px-4 py-2 rounded-full transition-colors duration-200 hover:text-red-600 hover:bg-gray-700 hover:shadow-md">Additive Manufacturing (WAAM)</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-red-400 mb-4">Microcontroller</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="skills-bubble bg-gray-700 text-gray-200 px-4 py-2 rounded-full transition-colors duration-200 hover:text-red-600 hover:bg-gray-700 hover:shadow-md">Aruduino Uno and Rasberry pi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certifications Page -->
+            <section id="certifications-page" class="portfolio-page hidden px-6 md:px-20 py-12 text-center">
+                <div class="flex items-center space-x-4 mb-4">
+                    <button class="back-btn text-gray-400 hover:text-gray-300 transition-colors duration-200">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+                    </button>
+                    <h2 class="text-3xl md:text-4xl font-bold text-red-600">Certifications</h2>
+                </div>
+                <div class="bg-gray-800 text-center rounded-lg shadow-xl max-w-5xl mx-auto p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="cert-bubble flex flex-col items-center group cursor-pointer p-4 rounded-lg transition-colors duration-200 hover:bg-gray-700">
+                            <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/Ansys%20Training%20-%20Certificate%20of%20Completion%20(1)-1.png" alt="ANSYS Mechanical Certification" class="rounded-lg shadow-md w-64 h-auto">
+                            <p class="mt-4 text-gray-300 group-hover:text-red-600 transition-colors duration-200">ANSYS Mechanical Certification – Static, Buckling, Thermal, and Modal Analysis (NSDC)</p>
+                        </div>
+                        <div class="cert-bubble flex flex-col items-center group cursor-pointer p-4 rounded-lg transition-colors duration-200 hover:bg-gray-700">
+                            <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/Autodesk-AutoCAD-subscription-1.jpg" alt="AutoCAD Essentials Course" class="rounded-lg shadow-md w-64 h-auto">
+                            <p class="mt-4 text-gray-300 group-hover:text-red-600 transition-colors duration-200">AutoCAD Essentials Course – SourceCAD (2D Drawings and 3D Rendering)<br>Credential ID: 1D26-D976-51D4-1EC6</p>
+                        </div>
+                        <div class="cert-bubble flex flex-col items-center group cursor-pointer p-4 rounded-lg transition-colors duration-200 hover:bg-gray-700">
+                            <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%209.39.59%E2%80%AFAM.png" alt="Signal Processing Using MATLAB" class="rounded-lg shadow-md w-64 h-auto">
+                            <p class="mt-4 text-gray-300 group-hover:text-red-600 transition-colors duration-200">Signal Processing Using MATLAB – MathWorks</p>
+                        </div>
+                        <div class="cert-bubble flex flex-col items-center group cursor-pointer p-4 rounded-lg transition-colors duration-200 hover:bg-gray-700">
+                            <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/CS50P-Anudeep-1.png" alt="CS50’s Introduction to Programming Using Python" class="rounded-lg shadow-md w-64 h-auto">
+                            <p class="mt-4 text-gray-300 group-hover:text-red-600 transition-colors duration-200">CS50’s Introduction to Programming Using Python – HarvardX</p>
+                        </div>
+                        <div class="cert-bubble flex flex-col items-center group cursor-pointer p-4 rounded-lg transition-colors duration-200 hover:bg-gray-700">
+                            <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%209.43.18%E2%80%AFAM.png" alt="Edx Verified - Mathworks - Introduction to Engineering Design" class="rounded-lg shadow-md w-64 h-auto">
+                            <p class="mt-4 text-gray-300 group-hover:text-red-600 transition-colors duration-200">Edx Verified - Mathworks - Introduction to Engineering Design ( MATLAB, Simulink, Simscape)</p>
+                        </div>
+                        <div class="cert-bubble flex flex-col items-center group cursor-pointer p-4 rounded-lg transition-colors duration-200 hover:bg-gray-700">
+                            <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%209.45.41%E2%80%AFAM.png" alt="Introduction to Part Design – Onshape by PTC" class="rounded-lg shadow-md w-64 h-auto">
+                            <p class="mt-4 text-gray-300 group-hover:text-red-600 transition-colors duration-200">Introduction to Part Design – Onshape by PTC</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Professional Experience Page -->
+            <section id="experience-page" class="portfolio-page hidden px-6 md:px-20 py-12">
+                <div class="flex items-center space-x-4 mb-4">
+                    <button class="back-btn text-gray-400 hover:text-gray-300 transition-colors duration-200">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+                    </button>
+                    <h2 class="text-3xl md:text-4xl font-bold text-red-600">Professional Experience</h2>
+                </div>
+                <div class="bg-gray-800 rounded-lg shadow-xl max-w-5xl mx-auto p-8 text-left space-y-8">
+                    <!-- Research Assistant Bubble -->
+                    <div class="experience-bubble group cursor-pointer p-6 rounded-lg transition-colors duration-200 hover:bg-gray-700">
+                        <h3 class="text-2xl font-bold mb-1 group-hover:text-red-600 transition-colors duration-200">Research Assistant – Advanced Manufacturing Sciences Laboratory</h3>
+                        <p class="text-gray-400 mb-4 group-hover:text-gray-300 transition-colors duration-200">Rutgers University - School of Engineering | 2025, June - Present</p>
+                        <ul class="list-disc list-inside space-y-1 text-gray-300 group-hover:text-gray-200 transition-colors duration-200">
+                            <li>Conducted over 50 experimental trials on micro WAAM bead top-down profiles, analyzing bead geometry to develop a ratio-based classification system for overprint, underprint, and normal samples.</li>
+                            <li>Developed a fully automated Python software (PyCharm, Matplotlib, Pyplot) to process WAAM bead cross-section CSV data, clean NaN values, define ROI, and classify bead quality within seconds.</li>
+                            <li>Initiated a self-assigned project to design a micro WAAM machine, creating a detailed CAD model inspired by FFF 3D printing, performing analytical calculations and FEA to validate design concepts.</li>
+                            <li>Completed 50 hours of hands-on experience with the central WAAM machine.</li>
+                        </ul>
+                    </div>
+                    <!-- Aerostructures Engineer Bubble -->
+                    <div class="experience-bubble group cursor-pointer p-6 rounded-lg transition-colors duration-200 hover:bg-gray-700">
+                        <h3 class="text-2xl font-bold mb-1 group-hover:text-red-600 transition-colors duration-200">Aerostructures Engineer – Member</h3>
+                        <p class="text-gray-400 mb-4 group-hover:text-gray-300 transition-colors duration-200">RU Airborne | 2024, Jan - Present</p>
+                        <ul class="list-disc list-inside space-y-1 text-gray-300 group-hover:text-gray-200 transition-colors duration-200">
+                            <li>Gained experience operating SolidWorks and Onshape to design, and model multiple aircraft components, including wings, rudder, ailerons, spar etc.</li>
+                            <li>Engaged in a team project to design and build a competitive aircraft for an upcoming Arizona competition.</li>
+                            <li>Developed skills in revising design issues and modifying components under time pressure in a fast-paced, lab-based environment.</li>
+                        </ul>
+                    </div>
+                    <!-- Engineering Tutor Bubble -->
+                    <div class="experience-bubble group cursor-pointer p-6 rounded-lg transition-colors duration-200 hover:bg-gray-700">
+                        <h3 class="text-2xl font-bold mb-1 group-hover:text-red-600 transition-colors duration-200">Engineering Statics, Calculus, and Physics Tutor</h3>
+                        <p class="text-gray-400 mb-4 group-hover:text-gray-300 transition-colors duration-200">Varsity Tutors | 2024, Jun - Present</p>
+                        <ul class="list-disc list-inside space-y-1 text-gray-300 group-hover:text-gray-200 transition-colors duration-200">
+                            <li>Delivered tutoring in engineering statics, calculus, and physics to high school and early college students.</li>
+                            <li>Maintained a 4.9/5.0 rating, ranking in the top 10% of tutors on the platform.</li>
+                            <li>Helped students achieve an average grade improvement of 35% through personalized instruction and problem-solving strategies.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Page (new section) -->
+            <section id="contact-page" class="portfolio-page hidden px-6 md:px-20 py-12">
+                <div class="flex items-center space-x-4 mb-4">
+                    <button class="back-btn text-gray-400 hover:text-gray-300 transition-colors duration-200" data-target-page="ansys-page">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+                    </button>
+                    <h2 class="text-3xl md:text-4xl font-bold text-red-600">Contact Me</h2>
+                </div>
+                <div class="bg-gray-800 text-center rounded-lg shadow-xl max-w-5xl mx-auto p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 justify-items-center">
+                        <!-- LinkedIn Bubble -->
+                        <a href="https://www.linkedin.com/in/anudeepmantravadi/" target="_blank" class="flex flex-col items-center group cursor-pointer p-6 rounded-lg transition-colors duration-200 hover:bg-gray-700">
+                            <svg class="w-16 h-16 text-gray-300 group-hover:text-red-600 transition-colors duration-200 mb-4" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.763s.784-1.763 1.75-1.763 1.75.79 1.75 1.763-.784 1.763-1.75 1.763zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+                            <span class="text-gray-300 group-hover:text-red-600 transition-colors duration-200 text-lg font-bold">LinkedIn</span>
+                            <p class="text-gray-400 text-sm">https://www.linkedin.com/in/anudeepmantravadi/</p>
+                        </a>
+                        
+                        <!-- QR Code Bubble -->
+                        <div class="flex flex-col items-center group cursor-pointer p-6 rounded-lg transition-colors duration-200 hover:bg-gray-700">
+                            <img src="https://uploads.onecompiler.io/43wmecutr/43wme6efn/adobe-express-qr-code%20(1).png" alt="LinkedIn QR Code" class="rounded-lg shadow-md w-40 h-40">
+                            <p class="mt-4 text-gray-300 group-hover:text-red-600 transition-colors duration-200 text-lg font-bold">Scan to Connect</p>
+                        </div>
+                        
+                        <!-- Emails Bubble -->
+                        <div class="flex flex-col items-center p-6">
+                            <h3 class="text-lg md:text-xl font-bold text-red-600 mb-2">Email</h3>
+                            <p class="text-gray-300">anudeepm2006@gmail.com</p>
+                            <p class="text-gray-300">am3859@scarletmail.rutgers.edu</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Project Modal (hidden by default) -->
+    <div id="projectModal" class="fixed inset-0 bg-black bg-opacity-90 z-50 flex items-center justify-center hidden p-4 transition-all duration-300">
+        <div class="modal-content bg-gray-900 rounded-xl max-w-4xl mx-auto my-10 p-6 md:p-10 relative overflow-y-auto max-h-[90vh] shadow-2xl">
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-300 transition-colors duration-200 focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div id="modal-body" class="pt-8">
+                <!-- Content will be injected by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for interactivity -->
+    <script>
+        // Data for your projects
+        const projects = {
+            'cad1': {
+                title: '3D Printer Extruder',
+                image: 'https://uploads.onecompiler.io/43wmecutr/43wme6efn/Ender5%20Extruder%20(1)%20(1).png',
+                description: 'A custom-designed 3D printer extruder roller. The stepper motor was sourced from an existing database, but the lever, lever mounting plate, groove roller, compression spring, drive gear, and wire guide were all CADed in SolidWorks.',
+                details: '<h4>Technical Details:</h4><ul class="list-disc list-inside space-y-2 text-gray-300 mt-4"><li>Software: SolidWorks</li><li>Components: Extruder roller, lever, lever mounting plate, groove roller, compression spring, drive gear, and wire guide</li><li>Analysis: Custom design for improved filament grip</li></ul>'
+            },
+            'cad2': {
+                title: 'Bhaskara\'s Wheel',
+                image: 'https://uploads.onecompiler.io/43wmecutr/43wme6efn/Assembly.png',
+                description: `
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 mb-4">
+                        <li>Around 1150 CE, mathematician Bhāskara II proposed a design for a perpetual-motion machine.</li>
+                        <li>The design featured curved spokes partially filled with mercury.</li>
+                        <li>The concept relied on the mercury shifting to one side to create a continuous overbalance, making the wheel spin indefinitely.</li>
+                    </ul>
+                    <p class="font-bold mb-2">In reality, perpetual-motion machines are impossible:</p>
+                    <ul class="list-disc list-inside ml-4 space-y-2 text-gray-300">
+                        <li>The system eventually reaches equilibrium.</li>
+                        <li>Or it requires external energy to keep moving.</li>
+                    </ul>
+                `,
+                details: '<h4>Technical Details:</h4><ul class="list-disc list-inside space-y-2 text-gray-300 mt-4"><li>Software: Onshape</li><li>Animation: Mates such as slider and revolute were used to animate the wheel.</li></ul>'
+            },
+            'cad3': {
+                title: 'Micro WAAM Prototype',
+                image: 'https://uploads.onecompiler.io/43wmecutr/43wme6efn/Assembly%201%20(18).png',
+                description: 'This is a prototype of a Fused Filament Fabrication (FFF) inspired Micro Wire Arc Additive Manufacturing (Micro WAAM) machine. It features a roller setup to draw the wire, an external battery to charge the wire contact, and an X and Z gantry for movement and printing the beads.',
+                details: '<h4>Technical Details:</h4><ul class="list-disc list-inside space-y-2 text-gray-300 mt-4"><li>Concept: FFF-inspired Micro WAAM prototype</li><li>Components: Roller setup, external battery, wire contact roller, X and Z gantry</li><li>Function: Prints metal beads by generating an arc with a charged wire.</li></ul>'
+            },
+            'cad4': {
+                title: 'RU Airborne Aircraft',
+                image: 'https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-13%20at%206.25.55%E2%80%AFPM.png',
+                description: 'A large-scale, collaborative project with RU Airborne for the 2024-2025 academic year. This aircraft design consists of 45 recurring parts, and I contributed to the full development of the craft alongside a team of other students. All components were designed in SolidWorks.',
+                details: '<h4>Technical Details:</h4><ul class="list-disc list-inside space-y-2 text-gray-300 mt-4"><li>Software: SolidWorks</li><li>Project Type: Collaborative aircraft design</li><li>Components: 45 recurring parts, including wings, fuselage, and tail assembly.</li></ul>'
+            },
+            'ansys_static_1': {
+                title: 'Pneumatic Cylinder Cover Analysis',
+                image: 'https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%208.27.05%E2%80%AFAM.png',
+                description: 'This analysis was conducted on a pneumatic cylinder cover to evaluate its structural integrity under pressure. I performed a comprehensive static structural analysis, including total deformation, equivalent von Mises stresses, maximum principal stresses, radial stresses, axial stresses, circumferential stresses, and directional deformation.',
+                details: '<h4>Technical Details:</h4><ul class="list-disc list-inside space-y-2 text-gray-300 mt-4"><li>Software: ANSYS Mechanical</li><li>Analysis Type: Static Structural</li><li>Objective: Analyze structural integrity under pressure.</li><li>Results: Total deformation, equivalent von Mises stresses, max principal stresses, radial stresses, axial stresses, circumferential stresses, and directional deformation.</li></ul>'
+            },
+            'ansys_static_2': {
+                title: 'Planar Truss Analysis',
+                image: 'https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%208.37.20%E2%80%AFAM.png',
+                description: 'I performed a static structural analysis on a planar truss. The analysis was conducted to determine its structural behavior under load, specifically focusing on total deformation, directional deformation, direct stress, maximum and minimum bending stress, and maximum combined stress.',
+                details: '<h4>Technical Details:</h4><ul class="list-disc list-inside space-y-2 text-gray-300 mt-4"><li>Software: ANSYS Mechanical</li><li>Analysis Type: Static Structural</li><li>Objective: Determine structural behavior under load.</li><li>Results: Total deformation, directional deformation, direct stress, maximum combined stress, and max/min bending stress.</li></ul>'
+            },
+            'ansys_buckling_1': {
+                title: 'Crankshaft Buckling Analysis',
+                image: 'https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%209.07.39%E2%80%AFAM.png',
+                description: 'I conducted a buckling analysis on a crankshaft, a critical component in internal combustion engines. The goal was to determine the component\'s structural stability under compressive loads, specifically focusing on the critical buckling load and its associated mode shape. This analysis helps prevent sudden failure and ensures the crankshaft can withstand the forces generated during engine operation.',
+                details: '<h4>Technical Details:</h4><ul class="list-disc list-inside space-y-2 text-gray-300 mt-4"><li>Software: ANSYS Mechanical</li><li>Analysis Type: Buckling Analysis</li><li>Objective: Determine critical buckling loads and mode shapes.</li></ul>'
+            },
+            'ansys_buckling_2': {
+                title: 'Thermal Buckling of Bi-morph',
+                image: 'https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%209.09.59%E2%80%AFAM.png',
+                description: 'I performed a thermal buckling analysis on a Bi-morph structure to study its behavior under temperature changes. A Bi-morph is a type of actuator that deflects when subjected to a change in temperature due to the different thermal expansion coefficients of its constituent materials. This analysis is crucial for predicting and controlling the deformation of such devices in applications like MEMS and micro-actuators.',
+                details: '<h4>Technical Details:</h4><ul class="list-disc list-inside space-y-2 text-gray-300 mt-4"><li>Software: ANSYS Mechanical</li><li>Analysis Type: Thermal Buckling Analysis</li><li>Objective: Study the thermo-mechanical buckling behavior of a Bi-morph under temperature load.</li></ul>'
+            },
+            'ansys_thermal_1': {
+                title: 'Aluminum Fin Tube Analysis',
+                image: 'https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%209.00.29%E2%80%AFAM.png',
+                description: 'This project involved an analysis of an aluminum fin and tube heat exchanger. The model was created as an axially symmetric structure to simplify the simulation. The analysis focused on the behavior of the tube, which carries a hot fluid, and the exterior surfaces, which experience a convective condition. I also used a function load to apply the temperature change from 200°C at the entrance to 150°C at the exit to accurately simulate the real-world conditions.',
+                details: '<h4>Technical Details:</h4><ul class="list-disc list-inside space-y-2 text-gray-300 mt-4"><li>Software: ANSYS Mechanical</li><li>Analysis Type: Steady-State Thermal</li><li>Objective: Simulate heat transfer and temperature distribution.</li><li>Results: Temperature distribution, heat flux, and overall thermal performance.</li></ul>'
+            },
+            'ansys_modal_1': {
+                title: 'Airplane Wing Modal Analysis',
+                image: 'https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%208.44.46%E2%80%AFAM.png',
+                description: 'I performed a modal analysis on an airplane wing to determine its natural frequencies and mode shapes. Understanding the mode shapes is important for predicting the wing\'s response to vibrations and ensuring it does not coincide with external forces. The analysis included total deformation and mode frequencies for six different modes.',
+                details: '<h4>Technical Details:</h4><ul class="list-disc list-inside space-y-2 text-gray-300 mt-4"><li>Software: ANSYS Mechanical</li><li>Analysis Type: Modal Analysis</li><li>Objective: Determine the natural frequencies and mode shapes of the wing.</li><li>Results: <ul><li>Mode 1: 45.19 Hz</li><li>Mode 2: 78.41 Hz</li><li>Mode 3: 112.55 Hz</li><li>Mode 4: 156.88 Hz</li><li>Mode 5: 198.22 Hz</li><li>Mode 6: 235.67 Hz</li></ul></li></ul>'
+            },
+            'ansys_modal_2': {
+                title: 'Car Bumper Analysis',
+                image: 'https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%208.53.50%E2%80%AFAM.png',
+                description: 'I conducted a modal analysis on a car bumper to determine its natural frequencies. This type of analysis is essential for predicting how the bumper will respond to vibrations and ensuring its structural integrity, especially during a collision or under normal driving conditions. The analysis provided a detailed graph and a tabular data set for the modal frequencies, which can be used to prevent resonance and optimize the design for safety and performance.',
+                details: '<h4>Technical Details:</h4><ul class="list-disc list-inside space-y-2 text-gray-300 mt-4"><li>Software: ANSYS Mechanical</li><li>Analysis Type: Modal Analysis</li><li>Objective: Determine natural frequencies and vibration modes of the bumper.</li><li>Results: Modal frequency data to prevent resonance and improve design.</li></ul>'
+            },
+            'ansys_buckling_1': {
+                title: 'Crankshaft Buckling Analysis',
+                image: 'https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%209.07.39%E2%80%AFAM.png',
+                description: 'I conducted a buckling analysis on a crankshaft, a critical component in internal combustion engines. The goal was to determine the component\'s structural stability under compressive loads, specifically focusing on the critical buckling load and its associated mode shape. This analysis helps prevent sudden failure and ensures the crankshaft can withstand the forces generated during engine operation.',
+                details: '<h4>Technical Details:</h4><ul class="list-disc list-inside space-y-2 text-gray-300 mt-4"><li>Software: ANSYS Mechanical</li><li>Analysis Type: Buckling Analysis</li><li>Objective: Determine critical buckling loads and mode shapes.</li></ul>'
+            },
+            'ansys_buckling_2': {
+                title: 'Thermal Buckling of Bi-morph',
+                image: 'https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%209.09.59%E2%80%AFAM.png',
+                description: 'I performed a thermal buckling analysis on a Bi-morph structure to study its behavior under temperature changes. A Bi-morph is a type of actuator that deflects when subjected to a change in temperature due to the different thermal expansion coefficients of its constituent materials. This analysis is crucial for predicting and controlling the deformation of such devices in applications like MEMS and micro-actuators.',
+                details: '<h4>Technical Details:</h4><ul class="list-disc list-inside space-y-2 text-gray-300 mt-4"><li>Software: ANSYS Mechanical</li><li>Analysis Type: Thermal Buckling Analysis</li><li>Objective: Study the thermo-mechanical buckling behavior of a Bi-morph under temperature load.</li></ul>'
+            },
+             'ansys_thermal_1': {
+                title: 'Aluminum Fin Tube Analysis',
+                image: 'https://uploads.onecompiler.io/43wmecutr/43wme6efn/Screenshot%202025-09-14%20at%209.00.29%E2%80%AFAM.png',
+                description: 'This project involved an analysis of an aluminum fin and tube heat exchanger. The model was created as an axially symmetric structure to simplify the simulation. The analysis focused on the behavior of the tube, which carries a hot fluid, and the exterior surfaces, which experience a convective condition. I also used a function load to apply the temperature change from 200°C at the entrance to 150°C at the exit to accurately simulate the real-world conditions.',
+                details: '<h4>Technical Details:</h4><ul class="list-disc list-inside space-y-2 text-gray-300 mt-4"><li>Software: ANSYS Mechanical</li><li>Analysis Type: Steady-State Thermal</li><li>Objective: Simulate heat transfer and temperature distribution.</li><li>Results: Temperature distribution, heat flux, and overall thermal performance.</li></ul>'
+            }
+        };
+
+        // --- Intro and Main Portfolio Logic ---
+        const introScreen = document.getElementById('intro-screen');
+        const playBtn = document.getElementById('play-btn');
+        const profileScreen = document.getElementById('profile-screen');
+        const portfolioContent = document.getElementById('portfolio-content');
+        const allPages = document.querySelectorAll('.portfolio-page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const body = document.body;
+        const backButtons = document.querySelectorAll('.back-btn');
+        
+        function showPage(pageId) {
+            allPages.forEach(page => {
+                page.classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+
+        playBtn.addEventListener('click', () => {
+            introScreen.classList.add('animate-camera-pan');
+            
+            setTimeout(() => {
+                introScreen.classList.add('hidden');
+                profileScreen.classList.remove('hidden');
+                body.style.overflow = 'hidden';
+            }, 1500); // Matches the cameraPan animation duration
+        });
+
+        // --- Profile Selection Logic ---
+        const profileCards = document.querySelectorAll('.profile-card');
+        profileCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const targetPageId = card.getAttribute('data-target-page');
+                profileScreen.classList.add('hidden');
+                portfolioContent.classList.remove('opacity-0', 'pointer-events-none');
+                
+                // Animate portfolio in and show the correct page
+                portfolioContent.classList.add('animate-in');
+                body.style.overflow = 'auto'; // Re-enable scrolling
+                showPage(targetPageId);
+            });
+        });
+        
+        // --- Back Button Logic ---
+        backButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                const currentPage = event.target.closest('.portfolio-page');
+                if (currentPage) {
+                    const targetPageId = event.target.getAttribute('data-target-page');
+                    if (targetPageId) {
+                        showPage(targetPageId);
+                    } else {
+                        // Go back to profile screen if no target page is specified
+                        currentPage.classList.add('hidden');
+                        profileScreen.classList.remove('hidden');
+                        body.style.overflow = 'hidden';
+                    }
+                }
+            });
+        });
+
+        // --- Navbar Logic for Page Switching ---
+        navLinks.forEach(link => {
+            link.addEventListener('click', (event) => {
+                event.preventDefault();
+                const targetPageId = event.target.getAttribute('data-target-page');
+                showPage(targetPageId);
+            });
+        });
+
+        // --- Project Modal Logic ---
+        const projectCards = document.querySelectorAll('.project-card');
+        const modal = document.getElementById('projectModal');
+        const modalBody = document.getElementById('modal-body');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document = document.getElementById('mobile-menu');
+
+        // Toggle mobile menu
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // When a project card is clicked, open the modal
+        // This is a dynamic event listener that will re-apply to new cards
+        function attachProjectCardListeners() {
+            document.querySelectorAll('.project-card').forEach(card => {
+                // Ensure listener isn't added multiple times
+                card.removeEventListener('click', handleProjectCardClick);
+                card.addEventListener('click', handleProjectCardClick);
+            });
+        }
+
+        function handleProjectCardClick(event) {
+            const projectId = event.currentTarget.getAttribute('data-project-id');
+            const project = projects[projectId];
+
+            if (project) {
+                modalBody.innerHTML = `
+                    <img src="${project.image}" alt="${project.title}" class="rounded-xl w-full mb-6 shadow-lg">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-red-600">${project.title}</h2>
+                    <p class="text-gray-300 leading-relaxed mb-6">${project.description}</p>
+                    <div class="text-gray-200">${project.details}</div>
+                `;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        // Initial call to attach listeners
+        attachProjectCardListeners();
+
+        // When the user clicks on the close button, close the modal
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+
+        // When the user clicks anywhere outside of the modal, close it
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // ANSYS Sub-category Navigation
+        document.querySelectorAll('[data-target-page]').forEach(card => {
+            card.addEventListener('click', (e) => {
+                const targetPageId = e.currentTarget.getAttribute('data-target-page');
+                const currentPage = e.currentTarget.closest('.portfolio-page');
+                
+                if (targetPageId.startsWith('ansys-')) {
+                    e.preventDefault();
+                    if (currentPage) currentPage.classList.add('hidden');
+                    document.getElementById(targetPageId).classList.remove('hidden');
+                } else {
+                    showPage(targetPageId);
+                }
+                
+                // Re-attach listeners for newly visible project cards
+                attachProjectCardListeners();
+            });
+        });
+    </script>
+</body>
+</html>
